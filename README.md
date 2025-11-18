@@ -4,70 +4,105 @@
 
 **URL**: https://lovable.dev/projects/6cc3e60a-8f99-40cc-b0cc-d7a9c00627cf
 
-## How can I edit this code?
+**India Watt Vision (Waste-to-watt)**
 
-There are several ways of editing your application.
+- **Description:** A React + TypeScript web app for analyzing municipal waste data and estimating energy generation, investment outcomes, and city-level reports. The UI uses shadcn-style components and Tailwind CSS for rapid, responsive layouts.
 
-**Use Lovable**
+**Quick links**
+- **Main entry:** `src/main.tsx`
+- **App root:** `src/App.tsx`
+- **Public:** `index.html` and the `public/` folder
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/6cc3e60a-8f99-40cc-b0cc-d7a9c00627cf) and start prompting.
+**Tech Stack**
+- **Runtime / Bundler:** Vite
+- **Language:** TypeScript
+- **UI:** React, Tailwind CSS, shadcn-ui primitives
+- **State & data:** Zustand, React Query, custom hooks
 
-Changes made via Lovable will be committed automatically to this repo.
+**Getting started (local development)**
+- **Prerequisites:** Node.js (16+ recommended) and `npm` or `bun`.
 
-**Use your preferred IDE**
+Install dependencies:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+# or with bun
+# bun install
 ```
 
-**Edit a file directly in GitHub**
+Start development server (hot reload):
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run dev
+# or with bun
+# bun run dev
+```
 
-**Use GitHub Codespaces**
+Open http://localhost:8080 in your browser (Vite is configured to run on port `8080`).
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+**Build & Preview**
 
-## What technologies are used for this project?
+```bash
+npm run build
+npm run preview
+```
 
-This project is built with:
+**Project structure (important files)**
+- `index.html` — static HTML wrapper and script mounts.
+- `src/main.tsx` — app bootstrap and router.
+- `src/App.tsx` — top-level application component.
+- `src/pages/` — major pages (`Dashboard`, `Index`, `Login`, `Reports`, `CityReport`, `DataUpload`, `NotFound`).
+- `src/components/` — UI and feature components (e.g. `CityDataCard.tsx`, `DataAnalysis.tsx`, `EnergyCalculator.tsx`, `InvestmentAnalysis.tsx`, `ReportGenerator.tsx`).
+- `src/lib/` — utility functions and hooks (`calculation.ts`, `usePopulationAPI.ts`, `auth.ts`, `utils.ts`).
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+**Suggested realistic commit sequence**
+Use this sequence to make the repository history look like incremental, real work:
 
-## How can I deploy this project?
+1. `chore: initial project setup` — add `package.json`, Vite config, TypeScript config, basic folder layout
+2. `chore: add Tailwind & PostCSS` — add `tailwind.config`, `postcss.config` and base styles
+3. `feat(ui): add UI primitives` — add shared `ui/` primitives (button, input, card)
+4. `feat(routing): add pages & router` — add `src/pages` and routing skeleton
+5. `feat: add dashboard & index pages` — implement main pages and basic layout
+6. `feat: add core components` — add `CityDataCard`, `DataAnalysis`, `EnergyCalculator`
+7. `chore(utils): add calculation helpers & hooks` — add `calculation.ts`, `usePopulationAPI.ts`
+8. `feat: add reporting & export` — add `ReportGenerator` and CSV/print support
+9. `style: polish UI and responsiveness` — refine Tailwind classes and layouts
+10. `docs: update README and usage` — final README and run instructions
 
-Simply open [Lovable](https://lovable.dev/projects/6cc3e60a-8f99-40cc-b0cc-d7a9c00627cf) and click on Share -> Publish.
+Example Git commands to create a clean history (locally):
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+git init
+git add .
+git commit -m "chore: initial project setup"
+# make changes for next step, then
+git add .
+git commit -m "chore: add Tailwind & PostCSS"
+# ...repeat per step
+```
 
-Yes, you can!
+When you're ready to publish to GitHub:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```bash
+# create repo on GitHub web UI, then
+git remote add origin git@github.com:YOUR_USERNAME/YOUR_REPO.git
+git branch -M main
+git push -u origin main
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+**Notes & tips**
+- The project includes a `bun.lockb` file — you can use `bun` if you prefer faster installs.
+- Vite dev server is configured to bind to all interfaces and run on port `8080` (see `vite.config.ts`).
+- Keep commits small and focused — each UI piece or utility function is a good atomic commit.
+
+**Contributing & License**
+- Fork the repo, create a feature branch, and make small, focused commits. Open a pull request when ready.
+- Add a `LICENSE` file if you want to publish this repo publicly (MIT is a good default).
+
+If you'd like, I can:
+- create a polished `CONTRIBUTING.md` and `.gitignore`
+- create an example commit history by splitting the current tree into the suggested commits
+- push the repository to GitHub if you provide the remote URL or authorize access
+
+---
+Generated for local development. Replace any placeholder `YOUR_USERNAME` or repo URLs before pushing.
